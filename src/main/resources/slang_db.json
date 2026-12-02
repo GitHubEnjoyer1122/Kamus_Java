@@ -1,0 +1,242 @@
+[
+  {
+    "no": "1",
+    "slang": "Gabut",
+    "arti": "Tidak ada kerjaan, bosan, bengong",
+    "asal": "Bahasa gaul populer",
+    "contoh": "Daripada gabut di rumah, mending kita ngopi.",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "2",
+    "slang": "Mager",
+    "arti": "Malas gerak",
+    "asal": "Akronim / gaul",
+    "contoh": "Hari ini mager banget mau keluar kos.",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "3",
+    "slang": "Baper",
+    "arti": "Terbawa perasaan",
+    "asal": "Bahasa gaul populer",
+    "contoh": "Dikasih perhatian dikit aja langsung baper.",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "4",
+    "slang": "Ghosting",
+    "arti": "Menghilang",
+    "asal": "Bahasa Inggris / medsos",
+    "contoh": "Kemarin chat lancar, eh besoknya malah ghosting.",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "5",
+    "slang": "Cringe",
+    "arti": "Merasa malu atau geli sendiri melihat sesuatu",
+    "asal": "Bahasa Inggris / medsos",
+    "contoh": "Nonton video lama sendiri tuh rasanya cringe banget.",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "6",
+    "slang": "Sabi",
+    "arti": "Bisa (kebalikan dari bisa yang dibalik)",
+    "asal": "Bahasa walikan / gaul",
+    "contoh": "Besok jam sembilan sabi banget kalau ketemu.",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "7",
+    "slang": "Kuy",
+    "arti": "Yuk / ayo (dari yuk dibalik)",
+    "asal": "Bahasa walikan / gaul",
+    "contoh": "Kuy lah makan siang di tempat biasa.",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "8",
+    "slang": "Japri",
+    "arti": "Jalur pribadi (chat langsung/DM)",
+    "asal": "Akronim / gaul",
+    "contoh": "Nanti detailnya aku japri aja ya.",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "9",
+    "slang": "Woles",
+    "arti": "Santai",
+    "asal": "Bahasa walikan / gaul (kebalikan dari selow)",
+    "contoh": "Woles aja bro, deadline masih minggu depan.",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "10",
+    "slang": "Gercep",
+    "arti": "Gerak cepat",
+    "asal": "Akronim / gaul",
+    "contoh": "Tiket konsernya udah buka, ayo gercep!",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "11",
+    "slang": "Kepo",
+    "arti": "Ingin tahu urusan orang lain secara detail",
+    "asal": "Bahasa Hokkien / gaul",
+    "contoh": "Jangan kepo deh, itu urusan pribadi dia.",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "12",
+    "slang": "Mantul",
+    "arti": "Mantap betul",
+    "asal": "Akronim / gaul",
+    "contoh": "Masakan ibumu memang mantul abis.",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "13",
+    "slang": "Red flag",
+    "arti": "Tanda bahaya atau sifat toksik dalam hubungan/situasi",
+    "asal": "Bahasa Inggris / medsos",
+    "contoh": "Suka marah-marah gak jelas itu termasuk red flag.",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "14",
+    "slang": "Green flag",
+    "arti": "Tanda positif, sehat, dan dapat diandalkan",
+    "asal": "Bahasa Inggris / medsos",
+    "contoh": "Selalu komunikasi jujur dan menghargai waktu itu green flag.",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "15",
+    "slang": "Spill",
+    "arti": "Membocorkan informasi, cerita, atau fakta",
+    "asal": "Bahasa Inggris / medsos",
+    "contoh": "Coba spill dong drama yang lagi rame di kantor.",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "16",
+    "slang": "Jomblo",
+    "arti": "Tidak punya pasangan",
+    "asal": "Gaul",
+    "contoh": "Malam minggu gini ngenes banget lihat yang jalan bareng.",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "17",
+    "slang": "Santuy",
+    "arti": "Santai",
+    "asal": "Variasi gaul",
+    "contoh": "Kerjain pelan-pelan aja, yang penting santuy tapi kelar.",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "18",
+    "slang": "Receh",
+    "arti": "Humor sepele yang bikin ketawa",
+    "asal": "Bahasa gaul / medsos",
+    "contoh": "Leluconnya receh banget, tapi entah kenapa lucu.",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "19",
+    "slang": "Bokek",
+    "arti": "Kehabisan uang / tidak punya uang",
+    "asal": "Gaul",
+    "contoh": "Tanggal tua gini dompet udah mulai bokek.",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "20",
+    "slang": "Anjay",
+    "arti": "Kata seru ekspresif (kagum, kaget, atau kesal)",
+    "asal": "Bahasa gaul / medsos",
+    "contoh": "Anjay, skor ujianmu naik drastis!",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "21",
+    "slang": "Bucin",
+    "arti": "Budak cinta; terlalu mengagungkan pasangan",
+    "asal": "Akronim / gaul",
+    "contoh": "Demi ketemu pacar, dia rela nyetir dua jam—bucin parah.",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "22",
+    "slang": "OTW",
+    "arti": "On the way (sedang dalam perjalanan)",
+    "asal": "Akronim Inggris / gaul",
+    "contoh": "OTW ya, baru banget keluar rumah.",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "23",
+    "slang": "COD",
+    "arti": "Cash on delivery (bayar di tempat)",
+    "asal": "Akronim Inggris / jual-beli",
+    "contoh": "Kita COD aja di taman kota sore ini.",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "24",
+    "slang": "PHP",
+    "arti": "Pemberi harapan palsu",
+    "asal": "Akronim / gaul",
+    "contoh": "Udah diajak jalan berkali-kali, eh ujung-ujungnya PHP.",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "25",
+    "slang": "Gebetan",
+    "arti": "Orang yang sedang ditaksir / didekati",
+    "asal": "Bahasa gaul",
+    "contoh": "Gebetan barunya ramah dan humoris.",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "26",
+    "slang": "YGY",
+    "arti": "Ya Guys Ya",
+    "asal": "Akronim medsos / TikTok",
+    "contoh": "Kita mulai besok pagi ya, YGY.",
+    "gimmickType": "NONE"
+  },
+  {
+    "no": "27",
+    "slang": "YNTKTS",
+    "arti": "Yo ndak tahu kok tanya saya",
+    "asal": "Akronim / meme populer",
+    "contoh": "Ketika ditanya sesuatu, lalu dijawab YNTKTS.",
+    "gimmickType": "YNTKTS"
+  },
+  {
+    "no": "28",
+    "slang": "Mabar",
+    "arti": "Main bareng (game biasanya)",
+    "asal": "Akronim / gaul",
+    "contoh": "Weh mabar yok.",
+    "gimmickType": "MABAR"
+  },
+  {
+    "no": "29",
+    "slang": "Garing",
+    "arti": "Tidak lucu, hambar, atau suasana menjadi canggung",
+    "asal": "Bahasa gaul",
+    "contoh": "Bercandanya garing banget di ruang rapat.",
+    "gimmickType": "GARING"
+  },
+  {
+    "no": "30..",
+    "slang": "Ngehang",
+    "arti": "device tiba tiba rusak",
+    "asal": "bahasa gaul",
+    "contoh": "loh laptopku tiba tiba ngehang eh ini",
+    "gimmickType": "NGEHANG"
+  }
+]
