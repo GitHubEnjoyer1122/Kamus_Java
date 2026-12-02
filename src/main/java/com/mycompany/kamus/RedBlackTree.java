@@ -34,7 +34,7 @@ public class RedBlackTree {
     public boolean isEmpty() {
         return root == null;
     }
-//tes no tis
+
     public void clear() {
         root = null;
         size = 0;

@@ -1,26 +1,39 @@
 package com.mycompany.kamus;
 
-import java.awt.Frame;
+import javax.swing.JFrame;
 
 public class GimmickManager {
 
-    public void trigger(Frame parent, SlangEntry entry) {
+    public void trigger(JFrame owner, SlangEntry entry) {
         if (entry == null || !entry.hasGimmick()) {
             return;
         }
-        switch (entry.getGimmickType().toUpperCase()) {
+
+        String type = entry.getGimmickType() != null
+                ? entry.getGimmickType().trim().toUpperCase()
+                : entry.getSlang().trim().toUpperCase();
+
+        switch (type) {
             case "NGEHANG":
-                new NgehangBluescreenDialog(parent).setVisible(true);
+            case "BLUESCREEN":
+                new NgehangBluescreenDialog(owner).setVisible(true);
                 break;
+
             case "GARING":
-                new GaringLaughDialog(parent).setVisible(true);
+            case "LAUGH":
+                new GaringLaughDialog(owner).setVisible(true);
                 break;
+
             case "MABAR":
-                new MabarLobbyDialog(parent).setVisible(true);
+            case "LOBBY":
+                new MabarLobbyDialog(owner).setVisible(true);
                 break;
+
             case "YNTKTS":
-                new YntktsOverlayDialog(parent).setVisible(true);
+            case "OVERLAY":
+                new YntktsOverlayDialog(owner, entry).setVisible(true);
                 break;
+
             default:
                 break;
         }

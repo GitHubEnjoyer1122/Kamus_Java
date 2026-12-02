@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 import javax.swing.BorderFactory;
 import javax.swing.DefaultListModel;
-import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JList;
@@ -29,8 +28,6 @@ public class Kamus extends JFrame {
 
     private final SlangRepository repository = new SlangRepository();
     private final GimmickManager gimmickManager = new GimmickManager();
-
-    // Struktur data utama: Red-Black Tree (RBT)
     private final RedBlackTree slangTree = new RedBlackTree();
 
     private final DefaultListModel<SlangEntry> listModel = new DefaultListModel<>();
@@ -39,9 +36,8 @@ public class Kamus extends JFrame {
     private final JTextField searchField = new JTextField();
     private final JLabel lblSlangTitle = new JLabel("Pilih kata slang");
     private final JLabel lblAsal = new JLabel("-");
-    private final JTextArea txtArti = new JTextArea(3, 25);
-    private final JTextArea txtContoh = new JTextArea(3, 25);
-    private final JButton btnPlayGimmick = new JButton("Mainkan Gimmick");
+    private final JTextArea txtArti = new JTextArea(1, 25);
+    private final JTextArea txtContoh = new JTextArea(1, 25);
 
     public Kamus() {
         super("Kamus Slang Indonesia (Red-Black Tree + JSON)");
@@ -72,6 +68,17 @@ public class Kamus extends JFrame {
         }
     }
 
+    private void stylePlainTextArea(JTextArea area, Font font) {
+        area.setEditable(false);
+        area.setFocusable(false);
+        area.setLineWrap(true);
+        area.setWrapStyleWord(true);
+        area.setOpaque(false);
+        area.setBackground(new Color(0, 0, 0, 0));
+        area.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        area.setFont(font);
+    }
+
     private void initLayout() {
         setLayout(new BorderLayout(10, 10));
 
@@ -93,70 +100,86 @@ public class Kamus extends JFrame {
         JPanel detailPanel = new JPanel(new GridBagLayout());
         detailPanel.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createTitledBorder("Detail Kata"),
-                BorderFactory.createEmptyBorder(12, 16, 12, 16)
+                BorderFactory.createEmptyBorder(10, 14, 10, 14)
         ));
 
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(6, 4, 6, 4);
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.anchor = GridBagConstraints.NORTHWEST;
 
-        lblSlangTitle.setFont(new Font("SansSerif", Font.BOLD, 24));
-        lblSlangTitle.setForeground(new Color(30, 64, 175));
+        // Spacer atas tipis supaya blok detail agak turun dikit dari atas
+        JPanel topSpacer = new JPanel();
+        topSpacer.setOpaque(false);
         gbc.gridx = 0;
         gbc.gridy = 0;
         gbc.gridwidth = 2;
+        gbc.weightx = 1.0;
+        gbc.weighty = 0.2;
+        gbc.fill = GridBagConstraints.BOTH;
+        detailPanel.add(topSpacer, gbc);
+
+        // Judul kata slang
+        gbc.weighty = 0;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        lblSlangTitle.setFont(new Font("SansSerif", Font.BOLD, 24));
+        lblSlangTitle.setForeground(new Color(30, 64, 175));
+        gbc.gridy = 1;
+        gbc.gridwidth = 2;
+        gbc.insets = new Insets(0, 4, 8, 4);
         detailPanel.add(lblSlangTitle, gbc);
 
         gbc.gridwidth = 1;
-        gbc.gridy = 1;
+        gbc.insets = new Insets(2, 4, 2, 4);
+
+        // Asal / Nuansa
+        gbc.gridy = 2;
         gbc.gridx = 0;
+        gbc.weightx = 0;
         JLabel lAsalTitle = new JLabel("Asal / Nuansa:");
         lAsalTitle.setFont(new Font("SansSerif", Font.BOLD, 12));
         detailPanel.add(lAsalTitle, gbc);
 
+        lblAsal.setFont(new Font("SansSerif", Font.PLAIN, 13));
         gbc.gridx = 1;
         gbc.weightx = 1.0;
         detailPanel.add(lblAsal, gbc);
 
-        gbc.gridy = 2;
+        // Arti / Makna
+        gbc.gridy = 3;
         gbc.gridx = 0;
         gbc.weightx = 0;
         JLabel lArtiTitle = new JLabel("Arti / Makna:");
         lArtiTitle.setFont(new Font("SansSerif", Font.BOLD, 12));
         detailPanel.add(lArtiTitle, gbc);
 
-        txtArti.setEditable(false);
-        txtArti.setLineWrap(true);
-        txtArti.setWrapStyleWord(true);
-        txtArti.setBackground(new Color(248, 250, 252));
-        txtArti.setFont(new Font("SansSerif", Font.PLAIN, 13));
+        stylePlainTextArea(txtArti, new Font("SansSerif", Font.PLAIN, 13));
         gbc.gridx = 1;
         gbc.weightx = 1.0;
-        detailPanel.add(new JScrollPane(txtArti), gbc);
+        detailPanel.add(txtArti, gbc);
 
-        gbc.gridy = 3;
+        // Contoh Penggunaan
+        gbc.gridy = 4;
         gbc.gridx = 0;
         gbc.weightx = 0;
         JLabel lContohTitle = new JLabel("Contoh Penggunaan:");
         lContohTitle.setFont(new Font("SansSerif", Font.BOLD, 12));
         detailPanel.add(lContohTitle, gbc);
 
-        txtContoh.setEditable(false);
-        txtContoh.setLineWrap(true);
-        txtContoh.setWrapStyleWord(true);
-        txtContoh.setBackground(new Color(248, 250, 252));
-        txtContoh.setFont(new Font("SansSerif", Font.ITALIC, 13));
+        stylePlainTextArea(txtContoh, new Font("SansSerif", Font.ITALIC, 13));
         gbc.gridx = 1;
         gbc.weightx = 1.0;
-        detailPanel.add(new JScrollPane(txtContoh), gbc);
+        detailPanel.add(txtContoh, gbc);
 
-        btnPlayGimmick.setEnabled(false);
-        btnPlayGimmick.setFont(new Font("SansSerif", Font.BOLD, 13));
-        gbc.gridy = 4;
-        gbc.gridx = 1;
-        gbc.fill = GridBagConstraints.NONE;
-        detailPanel.add(btnPlayGimmick, gbc);
+        // Penahan ruang kosong di bawah agar jarak antar baris tetap rapat
+        JPanel bottomSpacer = new JPanel();
+        bottomSpacer.setOpaque(false);
+        gbc.gridy = 5;
+        gbc.gridx = 0;
+        gbc.gridwidth = 2;
+        gbc.weightx = 1.0;
+        gbc.weighty = 0.8;
+        gbc.fill = GridBagConstraints.BOTH;
+        detailPanel.add(bottomSpacer, gbc);
 
         add(detailPanel, BorderLayout.CENTER);
     }
@@ -164,33 +187,59 @@ public class Kamus extends JFrame {
     private void bindEvents() {
         searchField.getDocument().addDocumentListener(new DocumentListener() {
             @Override
-            public void insertUpdate(DocumentEvent e) { populateList(searchField.getText()); }
+            public void insertUpdate(DocumentEvent e) {
+                populateList(searchField.getText());
+            }
+
             @Override
-            public void removeUpdate(DocumentEvent e) { populateList(searchField.getText()); }
+            public void removeUpdate(DocumentEvent e) {
+                populateList(searchField.getText());
+            }
+
             @Override
-            public void changedUpdate(DocumentEvent e) { populateList(searchField.getText()); }
+            public void changedUpdate(DocumentEvent e) {
+                populateList(searchField.getText());
+            }
         });
+
+        searchField.addActionListener(e -> triggerGimmickFromSearch());
 
         slangList.addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 SlangEntry selected = slangList.getSelectedValue();
                 SlangEntry target = selected != null ? slangTree.search(selected.getSlang()) : null;
                 showEntry(target);
-                if (target != null && target.hasGimmick()) {
-                    gimmickManager.trigger(this, target);
-                }
             }
         });
+    }
 
-        btnPlayGimmick.addActionListener(e -> {
-            SlangEntry selected = slangList.getSelectedValue();
-            if (selected != null) {
-                SlangEntry byRbt = slangTree.search(selected.getSlang());
-                if (byRbt != null && byRbt.hasGimmick()) {
-                    gimmickManager.trigger(this, byRbt);
+    private void triggerGimmickFromSearch() {
+        String query = searchField.getText() == null ? "" : searchField.getText().trim();
+        if (query.isEmpty()) {
+            return;
+        }
+
+        SlangEntry exactMatch = slangTree.search(query);
+        if (exactMatch != null) {
+            slangList.setSelectedValue(exactMatch, true);
+            showEntry(exactMatch);
+            if (exactMatch.hasGimmick()) {
+                gimmickManager.trigger(this, exactMatch);
+            }
+            return;
+        }
+
+        if (listModel.size() == 1) {
+            SlangEntry single = listModel.getElementAt(0);
+            SlangEntry fromTree = slangTree.search(single.getSlang());
+            if (fromTree != null) {
+                slangList.setSelectedValue(fromTree, true);
+                showEntry(fromTree);
+                if (fromTree.hasGimmick()) {
+                    gimmickManager.trigger(this, fromTree);
                 }
             }
-        });
+        }
     }
 
     private void populateList(String keyword) {
@@ -220,14 +269,12 @@ public class Kamus extends JFrame {
             lblAsal.setText("-");
             txtArti.setText("");
             txtContoh.setText("");
-            btnPlayGimmick.setEnabled(false);
             return;
         }
         lblSlangTitle.setText(entry.getSlang());
         lblAsal.setText(entry.getAsal());
         txtArti.setText(entry.getArti());
         txtContoh.setText(entry.getContoh());
-        btnPlayGimmick.setEnabled(entry.hasGimmick());
     }
 
     public static void main(String[] args) {

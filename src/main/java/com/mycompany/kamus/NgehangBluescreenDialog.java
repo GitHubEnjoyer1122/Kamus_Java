@@ -60,17 +60,17 @@ public class NgehangBluescreenDialog extends JDialog {
                 BorderFactory.createEmptyBorder(24, 28, 24, 28)
         ));
 
-        JLabel badge = new JLabel("🎉 UNDIAN SPESIAL NGEHANG 🎉", SwingConstants.CENTER);
+        JLabel badge = new JLabel("🎉 UNDIAN SPESIAL🐎🐎🐎🐎 🎉", SwingConstants.CENTER);
         badge.setFont(new Font("SansSerif", Font.BOLD, 16));
         badge.setForeground(new Color(21, 128, 61));
 
         JLabel message = new JLabel(
                 "<html><div style='text-align:center;'>"
                         + "<span style='font-size:18px;font-weight:bold;color:#111827;'>"
-                        + "Selamat km dapat mobil listrik gratis"
+                        + "Selamat anda dapat mobil listrik gratis"
                         + "</span><br><br>"
                         + "<span style='font-size:12px;color:#4B5563;'>"
-                        + "Sistem mendeteksi lonjakan keberuntungan mendadak."
+                        + "Selamat menikmati"
                         + "</span></div></html>",
                 SwingConstants.CENTER
         );
@@ -113,7 +113,7 @@ public class NgehangBluescreenDialog extends JDialog {
         panel.add(sadFace, gbc);
 
         gbc.gridy++;
-        JLabel title = new JLabel("<html>Your laptop ran into a problem due to <b>NGEHANG_OVERLOAD</b> and needs a quick recovery.</html>");
+        JLabel title = new JLabel("<html>Your laptop ran into a problem due to <b>MEMORI PENUH</b> and needs a quick recovery.</html>");
         title.setFont(new Font("SansSerif", Font.PLAIN, 22));
         title.setForeground(Color.WHITE);
         panel.add(title, gbc);
