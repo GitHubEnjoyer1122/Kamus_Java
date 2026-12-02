@@ -48,7 +48,7 @@ public class YntktsOverlayDialog extends JDialog {
 
         String captionText = entry != null && entry.getArti() != null && !entry.getArti().isBlank()
                 ? entry.getArti()
-                : "Yo ndak tahu kok tanya saya";
+                : "Ya ndak tahu kok tanya saya";
         JLabel lblCaption = new JLabel("<html><center>" + captionText + "</center></html>", SwingConstants.CENTER);
         lblCaption.setForeground(new Color(229, 231, 235));
         lblCaption.setFont(new Font("SansSerif", Font.PLAIN, 13));

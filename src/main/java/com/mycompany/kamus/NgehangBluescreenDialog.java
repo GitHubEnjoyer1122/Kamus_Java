@@ -119,7 +119,7 @@ public class NgehangBluescreenDialog extends JDialog {
         panel.add(title, gbc);
 
         gbc.gridy++;
-        JLabel progress = new JLabel("100% complete — Mobil listrik gagal diunduh karena RAM ngehang.");
+        JLabel progress = new JLabel("99% complete — Mobil listrik gagal diklaim karena RAM ngehang.");
         progress.setFont(new Font("SansSerif", Font.PLAIN, 16));
         progress.setForeground(new Color(224, 242, 254));
         panel.add(progress, gbc);
