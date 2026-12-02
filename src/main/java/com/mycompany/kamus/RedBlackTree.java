@@ -40,22 +40,26 @@ public class RedBlackTree {
         size = 0;
     }
 
+    //untuk menentukan besar kecil atau kiri kanan dari si parent sekaligus membuat node    
     public void insert(SlangEntry entry) {
         if (entry == null || entry.getSlang() == null || entry.getSlang().isBlank()) {
             return;
         }
         String key = entry.getSlang().trim().toLowerCase();
 
+        //kalau node baru pertamakali ditambahkan (menambahkan root)
         if (root == null) {
             root = new Node(key, entry, BLACK, null);
             size = 1;
             return;
         }
 
-        Node current = root;
+        //mendeklarasikan variable
+        Node current = root; //Pasti node paling atas
         Node parent = null;
         int cmp = 0;
 
+        //buat menentukan abjad besar atau kecil dan menentukan parent yang mau diisi anaknya
         while (current != null) {
             parent = current;
             cmp = key.compareTo(current.key);
@@ -70,6 +74,7 @@ public class RedBlackTree {
             }
         }
 
+        //Ngenaro anaknya dikiri atau kanan + membuat node baru untuk element yang baru diisi
         Node newNode = new Node(key, entry, RED, parent);
         if (cmp < 0) {
             parent.left = newNode;
@@ -85,7 +90,7 @@ public class RedBlackTree {
             return null;
         }
         String key = slangKey.trim().toLowerCase();
-        Node current = root;
+        Node current = root; //Baper
         while (current != null) {
             int cmp = key.compareTo(current.key);
             if (cmp < 0) {
@@ -114,27 +119,28 @@ public class RedBlackTree {
         inOrderHelper(node.right, out);
     }
 
+    //untuk menyeimbangkan treenya dan memberikan warna merah dan hitam
     private void fixInsert(Node node) {
-        while (node != null && node != root && colorOf(node.parent) == RED) {
+        while (node != null && node != root && colorOf(node.parent) == RED) { //melanggar aturan ortu merah anak merah
             Node parent = node.parent;
             Node grandParent = parent.parent;
             if (grandParent == null) {
                 break;
             }
 
-            if (parent == grandParent.left) {
-                Node uncle = grandParent.right;
-                if (colorOf(uncle) == RED) {
+            if (parent == grandParent.left) { //apakah si BAPER = anak kiri dari MAGER?
+                Node uncle = grandParent.right; //null
+                if (colorOf(uncle) == RED) { //kalau paman merah
                     setColor(parent, BLACK);
                     setColor(uncle, BLACK);
                     setColor(grandParent, RED);
                     node = grandParent;
-                } else {
-                    if (node == parent.right) {
-                        node = parent;
-                        rotateLeft(node);
+                } else { // kalau paman black atau null
+                    if (node == parent.right) { //apakah si GHOSTING = anak kanan dari BAPER? (alias berbentuk zig-zag)
+                        node = parent; // berubah jadi si BAPER
+                        rotateLeft(node); //yang di rotate BAPER
                         parent = node.parent;
-                        grandParent = parent != null ? parent.parent : null;
+                        grandParent = parent != null ? parent.parent : null; //apakah parent dari BAPER = NULL?
                     }
                     setColor(parent, BLACK);
                     if (grandParent != null) {
@@ -168,34 +174,36 @@ public class RedBlackTree {
             root.color = BLACK;
         }
     }
-
-    private void rotateLeft(Node x) {
+    
+    private void rotateLeft(Node x){
         if (x == null || x.right == null) {
             return;
         }
-        Node y = x.right;
-        x.right = y.left;
-        if (y.left != null) {
+        Node y = x.right; //GHOSTING
+        x.right = y.left; //kanannya si BAPER diubah jadi kirinya GHOSTING (tapi sekarang masih null)
+        
+        if (y.left != null) { 
             y.left.parent = x;
         }
-        y.parent = x.parent;
+        
+        y.parent = x.parent; //Mengubah ortu dari GHOSTING jadi ortu dari BAPER yang dimana saat ini itu adalah MAGER
         if (x.parent == null) {
             root = y;
-        } else if (x == x.parent.left) {
-            x.parent.left = y;
+        } else if (x == x.parent.left) { // BAPER = anak kiri dari ortu BAPER? benar
+            x.parent.left = y; //mengubah anak kiri MAGER jadi GHOSTING
         } else {
             x.parent.right = y;
         }
-        y.left = x;
-        x.parent = y;
+        y.left = x; //kirinya GHOSTING jadi si BAPER
+        x.parent = y; //ortu BAPER jadi GHOSTING
     }
 
     private void rotateRight(Node y) {
         if (y == null || y.left == null) {
             return;
         }
-        Node x = y.left;
-        y.left = x.right;
+        Node x = y.left; //X itu dijadikan kirinya si MAGER (dalam hal ini berupa GHOSTING)
+        y.left = x.right; //kirinya MAGER GHOSTING diubah menjadi NULL
         if (x.right != null) {
             x.right.parent = y;
         }
