@@ -124,10 +124,11 @@ public class Kamus extends JFrame {
         txtArti.setEditable(false);
         txtArti.setLineWrap(true);
         txtArti.setWrapStyleWord(true);
+        txtArti.setBackground(new Color(248, 250, 252));
         txtArti.setFont(new Font("SansSerif", Font.PLAIN, 13));
         gbc.gridx = 1;
         gbc.weightx = 1.0;
-        detailPanel.add(plainScroll(txtArti), gbc);
+        detailPanel.add(new JScrollPane(txtArti), gbc);
 
         gbc.gridy = 3;
         gbc.gridx = 0;
@@ -139,10 +140,11 @@ public class Kamus extends JFrame {
         txtContoh.setEditable(false);
         txtContoh.setLineWrap(true);
         txtContoh.setWrapStyleWord(true);
+        txtContoh.setBackground(new Color(248, 250, 252));
         txtContoh.setFont(new Font("SansSerif", Font.ITALIC, 13));
         gbc.gridx = 1;
         gbc.weightx = 1.0;
-        detailPanel.add(plainScroll(txtContoh), gbc);
+        detailPanel.add(new JScrollPane(txtContoh), gbc);
 
         btnPlayGimmick.setEnabled(false);
         btnPlayGimmick.setFont(new Font("SansSerif", Font.BOLD, 13));
@@ -152,17 +154,6 @@ public class Kamus extends JFrame {
         detailPanel.add(btnPlayGimmick, gbc);
 
         add(detailPanel, BorderLayout.CENTER);
-    }
-
-    // Membuat JTextArea tampil polos seperti label (tanpa kotak/border putih)
-    private JScrollPane plainScroll(JTextArea area) {
-        area.setOpaque(false);
-        area.setBorder(BorderFactory.createEmptyBorder());
-        JScrollPane sp = new JScrollPane(area);
-        sp.setBorder(BorderFactory.createEmptyBorder());
-        sp.setOpaque(false);
-        sp.getViewport().setOpaque(false);
-        return sp;
     }
 
     private void bindEvents() {
