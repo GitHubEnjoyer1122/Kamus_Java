@@ -107,7 +107,6 @@ public class Kamus extends JFrame {
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.anchor = GridBagConstraints.NORTHWEST;
 
-        // Spacer atas tipis supaya blok detail agak turun dikit dari atas
         JPanel topSpacer = new JPanel();
         topSpacer.setOpaque(false);
         gbc.gridx = 0;
@@ -118,7 +117,6 @@ public class Kamus extends JFrame {
         gbc.fill = GridBagConstraints.BOTH;
         detailPanel.add(topSpacer, gbc);
 
-        // Judul kata slang
         gbc.weighty = 0;
         gbc.fill = GridBagConstraints.HORIZONTAL;
         lblSlangTitle.setFont(new Font("SansSerif", Font.BOLD, 24));
@@ -131,7 +129,6 @@ public class Kamus extends JFrame {
         gbc.gridwidth = 1;
         gbc.insets = new Insets(2, 4, 2, 4);
 
-        // Asal / Nuansa
         gbc.gridy = 2;
         gbc.gridx = 0;
         gbc.weightx = 0;
@@ -144,7 +141,6 @@ public class Kamus extends JFrame {
         gbc.weightx = 1.0;
         detailPanel.add(lblAsal, gbc);
 
-        // Arti / Makna
         gbc.gridy = 3;
         gbc.gridx = 0;
         gbc.weightx = 0;
@@ -157,7 +153,6 @@ public class Kamus extends JFrame {
         gbc.weightx = 1.0;
         detailPanel.add(txtArti, gbc);
 
-        // Contoh Penggunaan
         gbc.gridy = 4;
         gbc.gridx = 0;
         gbc.weightx = 0;
@@ -170,7 +165,6 @@ public class Kamus extends JFrame {
         gbc.weightx = 1.0;
         detailPanel.add(txtContoh, gbc);
 
-        // Penahan ruang kosong di bawah agar jarak antar baris tetap rapat
         JPanel bottomSpacer = new JPanel();
         bottomSpacer.setOpaque(false);
         gbc.gridy = 5;
@@ -248,8 +242,7 @@ public class Kamus extends JFrame {
         List<SlangEntry> orderedFromRbt = slangTree.inOrderTraversal();
         List<SlangEntry> filtered = orderedFromRbt.stream()
                 .filter(entry -> q.isEmpty()
-                        || entry.getSlang().toLowerCase().contains(q)
-                        || entry.getArti().toLowerCase().contains(q))
+                        || entry.getSlang().toLowerCase().contains(q))
                 .collect(Collectors.toList());
 
         listModel.clear();

@@ -35,7 +35,7 @@ public class GaringLaughDialog extends JDialog {
         add(lblTitle, BorderLayout.NORTH);
 
         JLabel lblSubtitle = new JLabel(
-                "<html><center>Jangkrik berbunyi... suasana mendadak hening.</center></html>",
+                "<html><center>Xixixixixi</center></html>",
                 SwingConstants.CENTER
         );
         lblSubtitle.setFont(new Font("SansSerif", Font.PLAIN, 15));
