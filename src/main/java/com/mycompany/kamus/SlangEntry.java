@@ -30,6 +30,6 @@ public class SlangEntry {
 
     @Override
     public String toString() {
-        return slang + (hasGimmick() ? " ★" : "");
+        return slang;
     }
 }

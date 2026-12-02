@@ -30,7 +30,9 @@ public class Kamus extends JFrame {
     private final SlangRepository repository = new SlangRepository();
     private final GimmickManager gimmickManager = new GimmickManager();
 
-    private List<SlangEntry> allEntries;
+    // Struktur data utama: Red-Black Tree (RBT)
+    private final RedBlackTree slangTree = new RedBlackTree();
+
     private final DefaultListModel<SlangEntry> listModel = new DefaultListModel<>();
     private final JList<SlangEntry> slangList = new JList<>(listModel);
 
@@ -42,9 +44,9 @@ public class Kamus extends JFrame {
     private final JButton btnPlayGimmick = new JButton("Mainkan Gimmick");
 
     public Kamus() {
-        super("Kamus Slang Indonesia (Maven + JSON + Gimmick)");
+        super("Kamus Slang Indonesia (Red-Black Tree + JSON)");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(860, 520);
+        setSize(880, 520);
         setLocationRelativeTo(null);
 
         loadDatabase();
@@ -54,8 +56,12 @@ public class Kamus extends JFrame {
     }
 
     private void loadDatabase() {
+        slangTree.clear();
         try {
-            allEntries = repository.loadFromResource("/slang_db.json");
+            List<SlangEntry> loaded = repository.loadFromResource("/slang_db.json");
+            for (SlangEntry entry : loaded) {
+                slangTree.insert(entry);
+            }
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(
                     this,
@@ -63,7 +69,6 @@ public class Kamus extends JFrame {
                     "Error Database",
                     JOptionPane.ERROR_MESSAGE
             );
-            allEntries = List.of();
         }
     }
 
@@ -72,7 +77,7 @@ public class Kamus extends JFrame {
 
         JPanel topPanel = new JPanel(new BorderLayout(8, 0));
         topPanel.setBorder(BorderFactory.createEmptyBorder(12, 12, 0, 12));
-        JLabel searchLabel = new JLabel("Cari Slang: ");
+        JLabel searchLabel = new JLabel("Cari Slang (RBT): ");
         searchLabel.setFont(new Font("SansSerif", Font.BOLD, 13));
         topPanel.add(searchLabel, BorderLayout.WEST);
         topPanel.add(searchField, BorderLayout.CENTER);
@@ -81,8 +86,8 @@ public class Kamus extends JFrame {
         slangList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         slangList.setFont(new Font("SansSerif", Font.PLAIN, 14));
         JScrollPane listScroll = new JScrollPane(slangList);
-        listScroll.setPreferredSize(new Dimension(250, 0));
-        listScroll.setBorder(BorderFactory.createTitledBorder("Daftar Slang (★ = Ada Gimmick)"));
+        listScroll.setPreferredSize(new Dimension(260, 0));
+        listScroll.setBorder(BorderFactory.createTitledBorder("Daftar Slang RBT"));
         add(listScroll, BorderLayout.WEST);
 
         JPanel detailPanel = new JPanel(new GridBagLayout());
@@ -169,25 +174,32 @@ public class Kamus extends JFrame {
         slangList.addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 SlangEntry selected = slangList.getSelectedValue();
-                showEntry(selected);
-                if (selected != null && selected.hasGimmick()) {
-                    gimmickManager.trigger(this, selected);
+                SlangEntry target = selected != null ? slangTree.search(selected.getSlang()) : null;
+                showEntry(target);
+                if (target != null && target.hasGimmick()) {
+                    gimmickManager.trigger(this, target);
                 }
             }
         });
 
         btnPlayGimmick.addActionListener(e -> {
             SlangEntry selected = slangList.getSelectedValue();
-            if (selected != null && selected.hasGimmick()) {
-                gimmickManager.trigger(this, selected);
+            if (selected != null) {
+                SlangEntry byRbt = slangTree.search(selected.getSlang());
+                if (byRbt != null && byRbt.hasGimmick()) {
+                    gimmickManager.trigger(this, byRbt);
+                }
             }
         });
     }
 
     private void populateList(String keyword) {
         String q = keyword == null ? "" : keyword.trim().toLowerCase();
-        List<SlangEntry> filtered = allEntries.stream()
-                .filter(entry -> entry.getSlang().toLowerCase().contains(q)
+
+        List<SlangEntry> orderedFromRbt = slangTree.inOrderTraversal();
+        List<SlangEntry> filtered = orderedFromRbt.stream()
+                .filter(entry -> q.isEmpty()
+                        || entry.getSlang().toLowerCase().contains(q)
                         || entry.getArti().toLowerCase().contains(q))
                 .collect(Collectors.toList());
 
@@ -211,7 +223,7 @@ public class Kamus extends JFrame {
             btnPlayGimmick.setEnabled(false);
             return;
         }
-        lblSlangTitle.setText("#" + entry.getNo() + " — " + entry.getSlang());
+        lblSlangTitle.setText(entry.getSlang());
         lblAsal.setText(entry.getAsal());
         txtArti.setText(entry.getArti());
         txtContoh.setText(entry.getContoh());
