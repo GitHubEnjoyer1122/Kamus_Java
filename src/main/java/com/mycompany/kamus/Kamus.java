@@ -5,9 +5,11 @@
 package com.mycompany.kamus;
 
 /**
- *
+ * 
  * @author m415d
  */
+
+//fundi gaming
 public class Kamus {
 
     public static void main(String[] args) {
