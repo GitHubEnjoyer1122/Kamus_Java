@@ -27,7 +27,6 @@ import javax.swing.event.DocumentListener;
 public class Kamus extends JFrame {
 
     private final SlangRepository repository = new SlangRepository();
-    private final GimmickManager gimmickManager = new GimmickManager();
     private final RedBlackTree slangTree = new RedBlackTree();
 
     private final DefaultListModel<SlangEntry> listModel = new DefaultListModel<>();
@@ -217,9 +216,7 @@ public class Kamus extends JFrame {
         if (exactMatch != null) {
             slangList.setSelectedValue(exactMatch, true);
             showEntry(exactMatch);
-            if (exactMatch.hasGimmick()) {
-                gimmickManager.trigger(this, exactMatch);
-            }
+            exactMatch.executeGimmick(this); // Langsung panggil aksi di dalam Node RBT
             return;
         }
 
@@ -229,9 +226,7 @@ public class Kamus extends JFrame {
             if (fromTree != null) {
                 slangList.setSelectedValue(fromTree, true);
                 showEntry(fromTree);
-                if (fromTree.hasGimmick()) {
-                    gimmickManager.trigger(this, fromTree);
-                }
+                fromTree.executeGimmick(this); // Langsung panggil aksi di dalam Node RBT
             }
         }
     }

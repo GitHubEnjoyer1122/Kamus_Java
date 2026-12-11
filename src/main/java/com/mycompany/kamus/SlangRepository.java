@@ -6,10 +6,20 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class SlangRepository {
+
+    // Registry untuk memetakan string JSON menjadi objek GimmickAction (Polymorphism)
+    // Ini hanya dijalankan SATU KALI saat parsing database awal, BUKAN saat pencarian!
+    private static final Map<String, GimmickAction> GIMMICK_REGISTRY = Map.of(
+        "GARING",  (parent, entry) -> new GaringLaughDialog(parent).setVisible(true),
+        "YNTKTS",  (parent, entry) -> new YntktsOverlayDialog(parent, entry).setVisible(true),
+        "MABAR",   (parent, entry) -> new MabarLobbyDialog(parent).setVisible(true),
+        "NGEHANG", (parent, entry) -> new NgehangBluescreenDialog(parent).setVisible(true)
+    );
 
     public List<SlangEntry> loadFromResource(String resourcePath) {
         List<SlangEntry> list = new ArrayList<>();
@@ -39,10 +49,16 @@ public class SlangRepository {
             String arti = extractString(objBody, "arti");
             String asal = extractString(objBody, "asal");
             String contoh = extractString(objBody, "contoh");
-            String gimmick = extractString(objBody, "gimmickType");
+            String gimmickType = extractString(objBody, "gimmickType");
 
             if (slang != null && !slang.isBlank()) {
-                list.add(new SlangEntry(no, slang, arti, asal, contoh, gimmick));
+                // Ambil objek GimmickAction berdasarkan gimmickType dari JSON (null jika "NONE" atau kosong)
+                GimmickAction action = (gimmickType != null && !gimmickType.isBlank())
+                        ? GIMMICK_REGISTRY.get(gimmickType.trim().toUpperCase())
+                        : null;
+
+                // Masukkan objek GimmickAction langsung ke dalam SlangEntry (yang akan disimpan di Node RBT)
+                list.add(new SlangEntry(no, slang, arti, asal, contoh, action));
             }
         }
         return list;
